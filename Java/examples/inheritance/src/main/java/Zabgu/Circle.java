@@ -16,7 +16,6 @@ public class Circle extends Figure {
 
     Circle(double radius1){
         // здесь будет происходить неявный автоматический вызов конструктора базвого класса
-        radius = 0.0;
         setRadius(radius1);
     }
 

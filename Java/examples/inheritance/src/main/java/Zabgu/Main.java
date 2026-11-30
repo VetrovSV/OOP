@@ -3,11 +3,26 @@ package Zabgu;
 import java.util.Random;
 
 public class Main {
+
+    public static double inc(double x, double dx){
+        return x + dx;}
+
+    public static double inc(double x){
+        return x + 1.0;}
+
     public static void main(String[] args) {
 
-//        Figure f1; = new Figure(10.000000001, 20, "red");
-//        Figure f2; = new Figure(10.000000002, 20, "red");
+        double a = inc(a, 100);
+        a = inc(a);
 
+        Figure f1 = new Figure(10.000000001, 20, "red");
+        Figure f2 = new Figure(10.000000001, 20, "red");
+        Figure f3 = new Figure(10.000000001, 20, "red");
+
+        // f1 и f2 и f3 равны
+
+        Figure f4 = f3;
+        // f4 и f3 идентичны ( ссылки f3 и f4 одинаковы )
 
 
         // System.out.println( f1.equals( f2 ) );
@@ -16,8 +31,15 @@ public class Main {
 //        f.move(100, 200);
 //        System.out.println( f );
 //
-//
+//      String s = "...";
         Random rnd = new Random();
+        Random r2 = null;
+        Random r3;
+
+
+        Figure f = new Circle();
+               f = new Square();
+
         Circle circles[] = new Circle[10];
         Square squares[] = new Square[10];
 
@@ -32,8 +54,15 @@ public class Main {
 
         double S = 0.0;
 
+
+        // Динамический полиморфизм
         for (int i = 0; i < circles.length; i++) {
             S+=figures[i].area();
+            // автоматические определяется нужная реализация метода area
+            // из Circle или из Area
+
+            // Ошибка: метод setRadius есть только в Circle
+            figures[i].setRadius(7.0);
         }
 
         System.out.printf("S = %.2f", S);

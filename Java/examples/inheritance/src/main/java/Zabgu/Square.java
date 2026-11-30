@@ -13,3 +13,19 @@ public class Square extends Figure {
     @Override
     public double perimeter(){ return 4*side; }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
