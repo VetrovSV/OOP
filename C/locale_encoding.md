@@ -11,6 +11,7 @@ char* setlocale( int category, const char* locale );
 ```
 
 
+
 В программах локаль определяет, как должны работать функции стандартной библиотеки (в С/C++ или других языках) в следующих категориях (category):
 
 - LC_NUMERIC – десятичные разделители, формат чисел (например в русской локали числа име.т формат `3,14`, а в американской `3.14`);
@@ -54,6 +55,7 @@ char* locale = setlocale(LC_ALL, "");
 
 Дополнительно может потребоваться задать кодовую талицу для вводимых и выводимых в консоль символов. Тогда полный пример настроек для Windows может выглядеть так:
 ```c
+#include <locale.h>
 #include <windows.h>
 
 setlocale(LC_ALL, ".UTF-8");        // автоматически определить настройки локали, задать кодировку для символов - UTF8
@@ -74,3 +76,71 @@ locale -a
 ```
 
 В Windows нет универсального командного инструмента, но локали можно увидеть: «Панель управления» → «Часы и регион» → «Регион» → вкладка «Дополнительно» → список «Язык для программ…».
+
+
+### Альтернативный способ настройки
+
+Используем вместо универсальной таблицы символов Unicode (UTF) таблицу символов для кириллицы:
+```c
+setlocale(LC_ALL, "Russian_Russia.1251");  /* или ".1251" */
+SetConsoleCP(1251);
+SetConsoleOutputCP(1251);
+```
+
+Добавьте параметр для компилятора: `-fexec-charset=CP1251`
+
+### Компиляция в Code::Blocks
+
+1. Создайте проект: **File → New → Project → Console application → C**.
+2. Проверьте компилятор: **Settings → Compiler → Selected compiler: GNU GCC Compiler**, вкладка **Toolchain executables**. Путь обычно `C:\Program Files\CodeBlocks\MinGW`.
+3. Добавьте флаги кодировки: **Project → Build options → Compiler settings → Other options**:
+   ```
+   -finput-charset=UTF-8 -fexec-charset=UTF-8
+   ```
+   Первый флаг означает, что исходный файл сохранён в UTF-8, второй — что строковые литералы в программе тоже будут в UTF-8.
+4. Сохраняйте файлы в UTF-8: **Settings → Editor → General settings → Encoding → UTF-8**.
+5. Соберите и запустите: **F9** (Build and run). Полную команду компиляции видно на вкладке **Build log** внизу.
+
+Для варианта с CP1251 второй флаг заменяется на `-fexec-charset=CP1251`.
+
+
+
+### Компиляция в командной строке
+
+Откройте командную строку в папке с исходным файлом. Минимальная команда:
+
+```bash
+gcc program.c -o program.exe
+```
+
+Рекомендуемая команда с указанием кодировки и предупреждениями:
+
+```bash
+gcc -std=c11 -Wall -Wextra -finput-charset=UTF-8 -fexec-charset=UTF-8 program.c -o program.exe
+```
+
+`-finput-charset` сообщает компилятору, в какой кодировке сохранён `program.c`; `-fexec-charset` — в какой кодировке записать узкие литералы `"..."` в `.exe`. Консоль эти флаги не меняют.
+
+| Уровень | Чем задаётся |
+|---|---|
+| Кодировка исходного файла | сохранение файла + `-finput-charset` |
+| Узкие строки `"..."` в `.exe` | `-fexec-charset` |
+| Широкие строки `L"..."` | `-fwide-exec-charset` |
+| Консоль (ввод/вывод) | `SetConsoleCP` / `SetConsoleOutputCP`, `chcp` |
+| Локаль CRT | `setlocale` |
+
+Запуск:
+
+```bash
+program.exe
+```
+
+Для CP1251:
+
+```bash
+gcc -std=c11 -Wall -Wextra -finput-charset=UTF-8 -fexec-charset=CP1251 program.c -o program.exe
+```
+
+Для C++ замените `gcc` на `g++`.
+
+Проверить, с какой CRT работает компилятор, можно командой `gcc -v`. В выводе ищите `--with-default-msvcrt=ucrt` или `--with-default-msvcrt=msvcrt`. Если указан `msvcrt`, локаль `.UTF-8` не поддерживается — используйте CP1251 или широкий API.
