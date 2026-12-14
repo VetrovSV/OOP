@@ -46,13 +46,17 @@ class Chart implements Drawable {
 class InterfaceExample {
     private static void draw(Drawable object) {
         object.draw();
-    }
+    }+
 
     public static void main(String[] args) {
         Square square = new Square();
         draw(square);
 
+        Printable text = new Square();
+        Drawable drawed_square = new Square();
+
         Printable text = square;
+        
         System.out.println(text.toText());
 
         draw(new Chart());
