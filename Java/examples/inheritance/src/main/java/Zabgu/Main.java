@@ -1,6 +1,10 @@
 package Zabgu;
 
+import java.util.LinkedList;
 import java.util.Random;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.LinkedList;
 
 public class Main {
 
@@ -10,18 +14,49 @@ public class Main {
     public static double inc(double x){
         return x + 1.0;}
 
+
+    public static void print_figures( Figure[] figures ){
+        for (int i =0; i< figures.length; i++)
+            System.out.println(  figures[i].toString() );
+    }
+
+    public static void print_figures( ArrayList<Figure> figures ){
+        for (int i =0; i< figures.size(); i++)
+            System.out.println(  figures.get(i).toString() );
+    }
+
+    public static void print_figures( ArrayList<Figure> figures ){
+        for (Figure f : figures)
+            System.out.println( f.toString() );
+    }
+
+    public static void print_figures( LinkedList<Figure> figures ){
+        for (Figure f : figures)
+            System.out.println( f.toString() );
+    }
+
+
+
+    public static void print_figures( List<Figure> figures ){
+        for (Figure f : figures)
+            System.out.println( f.toString() );
+    }
+
+
+
+
     public static void main(String[] args) {
 
-        double a = inc(a, 100);
-        a = inc(a);
+//        double a = inc(a, 100);
+//        a = inc(a);
 
-        Figure f1 = new Figure(10.000000001, 20, "red");
-        Figure f2 = new Figure(10.000000001, 20, "red");
-        Figure f3 = new Figure(10.000000001, 20, "red");
+//        Figure f1 = new Figure(10.000000001, 20, "red");
+//        Figure f2 = new Figure(10.000000001, 20, "red");
+//        Figure f3 = new Figure(10.000000001, 20, "red");
 
         // f1 и f2 и f3 равны
 
-        Figure f4 = f3;
+        // Figure f4 = f3;
         // f4 и f3 идентичны ( ссылки f3 и f4 одинаковы )
 
 
@@ -62,7 +97,7 @@ public class Main {
             // из Circle или из Area
 
             // Ошибка: метод setRadius есть только в Circle
-            figures[i].setRadius(7.0);
+            // figures[i].setRadius(7.0);
         }
 
         System.out.printf("S = %.2f", S);
@@ -94,6 +129,7 @@ public class Main {
 //
 //        s1.move(122, 544);
 //        System.out.println( s1.toString() );
+
 
     }
 }
