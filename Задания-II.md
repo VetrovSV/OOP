@@ -129,7 +129,7 @@ https://docs.google.com/presentation/d/14Y8LWzVeChUyjaKhb6rgELdWJR58B2YGUIukeZ-e
     - отправка сообщения по горячей клавише
 - Диаграммы
   - Изобразите UML диаграмму классов
-  - Изобразите C4 диаграмму[Хабр](https://habr.com/ru/articles/778726/) [youtube](https://www.youtube.com/watch?v=MGDNV5rEhW0) приложения, включая внешние сервисы.
+  - Изобразите C4 диаграмму ([Хабр](https://habr.com/ru/articles/778726/) [youtube](https://www.youtube.com/watch?v=MGDNV5rEhW0)) приложения, включая внешние сервисы.
 
 ### Рекомендации
 1. Используйте библиотеки для обработки естественного языка, регулярных выражений.
@@ -293,9 +293,9 @@ https://docs.google.com/presentation/d/14Y8LWzVeChUyjaKhb6rgELdWJR58B2YGUIukeZ-e
 
 ## Вопросы
 1. Что такое паттерн проектирования?
-2. Объясните наблюдатель?
+2. Объясните паттерн наблюдатель?
 3. Как в вашей работе используется этот паттерн?
-4. 
+4. Как происходит связывание наблюдателя и наблюдаемого объекта в вашей программе
 
 
 # Задание 4. UI markup language
